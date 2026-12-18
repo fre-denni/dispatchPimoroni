@@ -1,0 +1,10 @@
+fredenni/
+lidiace/
+config.toml
+foto/
+__pycache__/
+*.pyc
+anteprima*
+*.img
+*.img.gz
+.DS_Store

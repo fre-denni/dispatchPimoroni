@@ -1,0 +1,17 @@
+[Unit]
+Description=DispatchPi - configurazione Wi-Fi
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+# Gira come root: serve per NetworkManager e per la porta 80.
+# Sostituisci UTENTE con il tuo nome utente sulla Pi.
+User=root
+WorkingDirectory=/home/UTENTE/dispatch
+ExecStart=/home/UTENTE/.virtualenvs/pimoroni/bin/python /home/UTENTE/dispatch/wifi_setup.py
+Environment=PYTHONFAULTHANDLER=1
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

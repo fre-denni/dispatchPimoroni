@@ -1,0 +1,40 @@
+[email]
+server = "imap.gmail.com"
+user = "xxxx@gmail.com"          # account Gmail delle cornici
+password = "xxxx xxxx xxxx xxxx"        # password per app (NON la password di Gmail)
+alias = "xxxx+a@gmail.com"       # alias di QUESTA cornice (+b sull'altra)
+whitelist = [                            # chi può mandare foto a questa cornice
+  "name.surname@example.com"
+]
+require_dmarc = true                     # scarta mail con mittente falsificato
+folder_shown = "Mostrate"                # etichette Gmail create nella Fase 2
+folder_ignored = "Ignorate"
+reconnect_minutes = 20
+
+[display]
+orientation = "portrait"                 # "portrait" (400x600) o "landscape" (600x400)
+rotation = 90                            # 90 o 270: prova quale lascia la foto dritta
+saturation = 0.5
+
+[caption]                                # stile unico per didascalie e messaggi (in pixel)
+font = "/usr/share/fonts/truetype/liberation/LiberationSerif-BoldItalic.ttf"
+size = 12
+padding = 10                             # spazio tra testo e bordo del rettangolo
+margin = 15                              # distanza del rettangolo dal fondo e dai lati
+border = 2                               # spessore del bordo nero (0 = nessun bordo)
+max_lines = 3
+line_spacing = 0.2
+antialias = false                        # false = testo più nitido sull'e-ink
+
+[messages]
+offline_after_minutes = 15
+offline_text = "The frame can't connect to internet, check Wifi"
+
+[wifi_setup]                             # usato da wifi_setup.py
+hotspot_ssid = "Frame-A"               # "Cornice-B" sull'altra
+hotspot_password = "xxxxxxx"         # almeno 8 caratteri; compare sullo schermo
+after_minutes = 5                        # minuti offline prima di creare l'hotspot
+retry_minutes = 10                       # senza configurazione, riprova le reti note
+
+[storage]
+dir = "~/dispatch/foto"

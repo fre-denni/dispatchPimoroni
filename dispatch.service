@@ -1,0 +1,14 @@
+[Unit]
+Description=DispatchPi - cornice e-ink
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=UTENTE
+WorkingDirectory=/home/UTENTE/dispatch
+ExecStart=/home/UTENTE/.virtualenvs/pimoroni/bin/python /home/UTENTE/dispatch/dispatch.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
