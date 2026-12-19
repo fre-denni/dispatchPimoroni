@@ -9,7 +9,7 @@ git pull --ff-only
 echo "== Nuova versione:   $(git log -1 --format='%h %s')"
 
 # controllo veloce: se uno script ha errori di sintassi non riavvio nulla
-~/.virtualenvs/pimoroni/bin/python -m py_compile dispatch.py wifi_setup.py
+python3 -c "import ast,sys; [ast.parse(open(f).read(), f) for f in sys.argv[1:]]" dispatch.py wifi_setup.py
 
 sudo systemctl restart dispatch wifi-setup
 sleep 15

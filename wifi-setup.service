@@ -12,6 +12,7 @@ ExecStart=/home/UTENTE/.virtualenvs/pimoroni/bin/python /home/UTENTE/dispatch/wi
 Environment=PYTHONFAULTHANDLER=1
 Restart=always
 RestartSec=10
+Environment=PYTHONDONTWRITEBYTECODE=1
 
 [Install]
 WantedBy=multi-user.target
