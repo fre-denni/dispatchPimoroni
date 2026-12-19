@@ -1,4 +1,4 @@
-Update of the DispatchPi project using two 4.0" Inky Impression E-ink screens for pimoroni, and two raspberry pi zero w that I had lying around.
+Update of the [DispatchPi](https://github.com/malcolmosh/dispatchPi) project using two 4.0" Inky Impression E-ink screens for pimoroni, and two raspberry pi zero w that I had lying around.
 
 The main differences with the OG code is that the `inky` library of pimoroni permits to have the script to convert the images for the e-ink on the pi, so the overall setup is easier. There are also some handy code to help change wifi connection. The photo are saved locally, for now it only display the most recent one.
 
