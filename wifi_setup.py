@@ -97,9 +97,24 @@ def has_clients():
 
 
 def start_hotspot(ssid, password):
+    """Hotspot con impostazioni esplicite: il chip Wi-Fi del Pi Zero W funziona
+    da access point in modo affidabile solo con WPA2/AES e PMF disattivata."""
     nmcli("connection", "delete", HOTSPOT_CON, check=False)
-    nmcli("device", "wifi", "hotspot", "ifname", IFACE, "con-name", HOTSPOT_CON,
-          "ssid", ssid, "password", password)
+    nmcli("connection", "add", "type", "wifi", "ifname", IFACE, "con-name", HOTSPOT_CON,
+          "autoconnect", "no", "ssid", ssid,
+          "802-11-wireless.mode", "ap",
+          "802-11-wireless.band", "bg",
+          "802-11-wireless.channel", "6",
+          "ipv4.method", "shared",
+          "ipv4.addresses", f"{AP_IP}/24",
+          "ipv6.method", "disabled",
+          "wifi-sec.key-mgmt", "wpa-psk",
+          "wifi-sec.psk", password,
+          "wifi-sec.proto", "rsn",
+          "wifi-sec.pairwise", "ccmp",
+          "wifi-sec.group", "ccmp",
+          "wifi-sec.pmf", "disable")
+    nmcli("connection", "up", HOTSPOT_CON, timeout=60)
     log.info("Hotspot %s attivo", ssid)
 
 
