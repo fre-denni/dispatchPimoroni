@@ -34,6 +34,7 @@ offline_text = "The frame can't connect to internet, check Wifi"
 hotspot_ssid = "Frame-A"               # "Cornice-B" sull'altra
 hotspot_password = "xxxxxxx"         # almeno 8 caratteri; compare sullo schermo
 after_minutes = 5                        # minuti offline prima di creare l'hotspot
+no_internet_minutes = 20                 # minuti collegato al wifi, ma senza internet
 retry_minutes = 10                       # senza configurazione, riprova le reti note
 
 [storage]
